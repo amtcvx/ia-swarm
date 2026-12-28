@@ -14,7 +14,7 @@ Builds on the programs in [amtcvx/ia-rep](https://github.com/amtcvx/ia-rep)
 | Path | Content |
 |---|---|
 | `src/` | one program per file, `src/<name>.cpp` builds `build/<name>` |
-| `devourer/` | OpenIPC devourer (git submodule, pinned to the same commit as ia-rep) |
+| `devourer/` | OpenIPC devourer (git submodule, pinned to the same commit as ia-rep), built for Jaguar1 (RTL8812AU) only |
 | `config/fpv/` | `/etc/fpv/<side>.conf` files (FPV_BIN, FPV_ARGS) |
 | `config/systemd/` | `fpv@.service` template (`fpv@air`, `fpv@ground`) |
 | `config/udev/` | user access to the RTL8812AU adapters |

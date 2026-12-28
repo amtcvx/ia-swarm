@@ -18,13 +18,16 @@ if(DEVOURER_LIB)
   set_target_properties(devourer PROPERTIES IMPORTED_LOCATION "${DEVOURER_LIB}")
   target_include_directories(devourer INTERFACE ${DEVOURER_DIR}/src ${DEVOURER_DIR}/hal)
   target_link_libraries(devourer INTERFACE PkgConfig::libusb Threads::Threads)
-  # Match the chip set the .a was built with (Jaguar1 for RTL8812AU).
+  # The .a must be a Jaguar1-only build (RTL8812AU).
   target_compile_definitions(devourer INTERFACE DEVOURER_HAVE_JAGUAR1=1)
 else()
-  # Jaguar1 only (RTL8812AU) keeps the build small; turn others back on if needed.
+  # libdevourer is restricted to Jaguar1 (RTL8812AU / 8811AU / 8821AU):
+  # every other chip and transport is forced off, whatever the cache says.
+  set(DEVOURER_JAGUAR1 ON CACHE BOOL "" FORCE)
   foreach(opt DEVOURER_8814 DEVOURER_JAGUAR2_8822B DEVOURER_JAGUAR2_8821C
               DEVOURER_JAGUAR3_8822C DEVOURER_JAGUAR3_8822E DEVOURER_8733B
-              DEVOURER_KESTREL_8852B DEVOURER_KESTREL_8852C)
+              DEVOURER_KESTREL_8852B DEVOURER_KESTREL_8852C
+              DEVOURER_PCIE DEVOURER_MT7612U DEVOURER_MT76X0U)
     set(${opt} OFF CACHE BOOL "" FORCE)
   endforeach()
   add_subdirectory(${DEVOURER_DIR} devourer EXCLUDE_FROM_ALL)
