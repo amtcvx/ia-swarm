@@ -16,8 +16,8 @@ jobs:
       - name: Build (Jaguar1 only)
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build -j"$(nproc)" --target devourer_common
-          cmake --build build -j"$(nproc)"
+          cmake --build build --target devourer_common
+          cmake --build build
       - name: Smoke test
         run: |
           for src in src/*.cpp; do

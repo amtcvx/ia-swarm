@@ -25,7 +25,7 @@ git clone --recursive git@github.com:amtcvx/ia-swarm.git
 cd ia-swarm
 sudo apt-get install -y cmake build-essential pkg-config libusb-1.0-0-dev
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j"$(nproc)"
+cmake --build build
 ```
 
 ## Install (both sides)
