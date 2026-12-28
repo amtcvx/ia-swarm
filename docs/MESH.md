@@ -1,7 +1,7 @@
 # fpv mesh: drones connected to each other and to the ground
 
 Design for a new program (working name `fpv_mesh`), built from the pieces of
-`fpv_ssh_telem_swarm` in [amtcvx/ia-rep](https://github.com/amtcvx/ia-rep). Status: **design only, no code yet** (2026-12-28).
+[amtcvx/ia-rep](https://github.com/amtcvx/ia-rep). Status: **design only, no code yet** (2026-12-28).
 
 ## 1. Requirements
 
@@ -16,12 +16,10 @@ Design for a new program (working name `fpv_mesh`), built from the pieces of
 
 ## 2. What we reuse
 
-| From | Piece |
-|---|---|
-| fpv / fpv_ssh | FHSS hop schedule (`HopSchedule`), `HopSyncMarker`, slot clock fit (slew 1/4, ±2 ms clamp, snap after 3), guard bands, `--trace` |
-| fpv_ssh_telem | serial telemetry, TUN for IP |
-| fpv_ssh_telem_multi | two adapters per node, every packet on both bands, sequence numbers, lock-free first-copy-wins dedup (1024 window), per-packet trace of which band delivered |
-| fpv_ssh_telem_swarm | one master clock for both bands, beacons, TDMA turns per node, PPRZ frame cutting, `--telem-shared`, keepalive, clock offset fix |
+- FHSS hop schedule (`HopSchedule`), `HopSyncMarker`, slot clock fit (slew 1/4, ±2 ms clamp, snap after 3), guard bands, `--trace`.
+- Serial telemetry, TUN for IP.
+- Two adapters per node, every packet on both bands, sequence numbers, lock-free first-copy-wins dedup (1024 window), per-packet trace of which band delivered.
+- One master clock for both bands, beacons, TDMA turns per node, PPRZ frame cutting, shared telemetry ports, keepalive, clock offset fix.
 
 ## 3. Nodes and radios
 
@@ -55,7 +53,7 @@ The two bands carry the same data, so redundancy does **not** add capacity: thes
 
 ## 5. Sync without a fixed master
 
-**Stratum.** Every beacon carries the sender's stratum: 0 for the master, 1 for a node that hears the master directly, 2 for a node that hears a stratum-1 node, and so on. A node fits its clock to the beacons of the **lowest stratum it hears** (both bands feed one fit, as in swarm), and sends its own beacon, with its stratum, at the start of its turn. A drone out of the master's range therefore locks through a neighbour (R2). Maximum stratum 3: each hop adds fit error, and the 1 ms gap covers about 3 hops.
+**Stratum.** Every beacon carries the sender's stratum: 0 for the master, 1 for a node that hears the master directly, 2 for a node that hears a stratum-1 node, and so on. A node fits its clock to the beacons of the **lowest stratum it hears** (both bands feed one fit), and sends its own beacon, with its stratum, at the start of its turn. A drone out of the master's range therefore locks through a neighbour (R2). Maximum stratum 3: each hop adds fit error, and the 1 ms gap covers about 3 hops.
 
 **Master.** The ground is master when present (node 0 has top priority). Otherwise the **lowest-id node** that is reachable becomes master:
 
@@ -100,7 +98,7 @@ From beacons, every node keeps a **neighbour table**: per neighbour and per band
 ## 8. Traffic classes
 
 **Positions and telemetry (flooded).**
-- Each drone's PPRZ telemetry (cut on PPRZ frames, as in swarm) goes out with `dst = 0xff`, `via = 0xff`, ttl 3.
+- Each drone's PPRZ telemetry (cut on PPRZ frames) goes out with `dst = 0xff`, `via = 0xff`, ttl 3.
 - Every node that receives a packet for the first time re-sends it once, in its own turn, on both bands (dedup prevents storms).
 - Every node, and the ground, therefore sees every drone's position and telemetry (R3), with or without the ground (R4). Paparazzi's inter-aircraft features (ACINFO, TCAS, formation) work from the drones' own downlink.
 - Ground uplink (Paparazzi `link` on 4243) is flooded the same way; each autopilot keeps messages for its own `AC_ID`.
@@ -127,7 +125,7 @@ From beacons, every node keeps a **neighbour table**: per neighbour and per band
 ## 10. Ground station
 
 - Same program, `--node 0`, two adapters.
-- Outputs as in swarm: video of drone k on udp 5600+k, telemetry on 4242/4243 shared (Paparazzi `link -udp`), TUN `fpv0` 10.5.0.1.
+- Outputs: video of drone k on udp 5600+k, telemetry on 4242/4243 shared (Paparazzi `link -udp`), TUN `fpv0` 10.5.0.1.
 - Adds a mesh status line with `-v`: per node, stratum, master, distance, best band, link ratios, and which streams are being relayed by whom.
 
 ## 11. Limits and risks

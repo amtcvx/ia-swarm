@@ -6,8 +6,7 @@ works without the ground, every packet on both 2.4 GHz and 5 GHz.
 
 Status: design only, see [docs/MESH.md](docs/MESH.md). No program yet.
 
-Builds on the programs in [amtcvx/ia-rep](https://github.com/amtcvx/ia-rep)
-(`fpv_ssh_telem_swarm` and friends), with the same layout.
+Builds on [amtcvx/ia-rep](https://github.com/amtcvx/ia-rep), with the same layout.
 
 ## Layout
 
