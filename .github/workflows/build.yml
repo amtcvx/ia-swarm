@@ -1,0 +1,28 @@
+name: build
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch devourer submodule over HTTPS
+        run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
+          git submodule update --init devourer
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential pkg-config libusb-1.0-0-dev
+      - name: Build (Jaguar1 only)
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j"$(nproc)" --target devourer_common
+          cmake --build build -j"$(nproc)"
+      - name: Smoke test
+        run: |
+          for src in src/*.cpp; do
+            [ -e "$src" ] || continue
+            app=$(basename "$src" .cpp)
+            ./build/$app air --help
+            ./build/$app ground --help
+          done

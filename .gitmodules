@@ -1,0 +1,3 @@
+[submodule "devourer"]
+	path = devourer
+	url = git@github.com:OpenIPC/devourer.git
