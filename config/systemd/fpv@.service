@@ -5,8 +5,8 @@
 # so the same unit runs any of the ia-swarm programs.
 #
 # Install (see README "Run as a service"):
-#   sudo install -m 755 build/<program> /usr/local/bin/
-#   sudo install -d /etc/fpv && sudo install -m 644 config/fpv/air.conf /etc/fpv/   # or ground.conf (added with the first program)
+#   sudo install -m 755 build/fpv_mesh /usr/local/bin/
+#   sudo install -d /etc/fpv && sudo install -m 644 config/fpv/air.conf /etc/fpv/   # or ground.conf
 #   sudo install -m 644 config/systemd/fpv@.service /etc/systemd/system/
 #   sudo systemctl daemon-reload && sudo systemctl enable --now fpv@air          # or fpv@ground
 #
