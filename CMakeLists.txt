@@ -40,7 +40,7 @@ add_library(devourer_common STATIC
 target_include_directories(devourer_common PUBLIC ${DEVOURER_DIR}/examples/common)
 target_link_libraries(devourer_common PUBLIC devourer PkgConfig::libusb Threads::Threads)
 
-# One program per src/<name>.cpp (same layout as ia-rep).
+# One program per src/<name>.cpp.
 file(GLOB APP_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
 foreach(src ${APP_SOURCES})
   get_filename_component(app ${src} NAME_WE)

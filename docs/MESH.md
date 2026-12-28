@@ -1,7 +1,6 @@
 # fpv mesh: drones connected to each other and to the ground
 
-Design for a new program (working name `fpv_mesh`), built from the pieces of
-[amtcvx/ia-rep](https://github.com/amtcvx/ia-rep). Status: **design only, no code yet** (2026-12-28).
+Design for a new program (working name `fpv_mesh`). Status: **design only, no code yet** (2026-12-28).
 
 ## 1. Requirements
 
