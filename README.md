@@ -11,7 +11,7 @@ Status: design only, see [docs/MESH.md](docs/MESH.md). No program yet.
 | Path | Content |
 |---|---|
 | `src/` | one program per file, `src/<name>.cpp` builds `build/<name>` |
-| `devourer/` | OpenIPC devourer (git submodule, pinned to ae18ffe), built for Jaguar1 (RTL8812AU) only |
+| `devourer/` | OpenIPC devourer (git submodule, pinned to 33a3fed (master)), built for Jaguar1 (RTL8812AU) only |
 | `config/fpv/` | `/etc/fpv/<side>.conf` files (FPV_BIN, FPV_ARGS) |
 | `config/systemd/` | `fpv@.service` template (`fpv@air`, `fpv@ground`) |
 | `config/udev/` | user access to the RTL8812AU adapters |
