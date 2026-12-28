@@ -20,8 +20,6 @@ Builds on the programs in [amtcvx/ia-rep](https://github.com/amtcvx/ia-rep)
 | `config/udev/` | user access to the RTL8812AU adapters |
 | `config/modprobe/` | keeps kernel drivers off the adapters |
 | `docs/` | design (`MESH.md`) |
-| `tools/` | trace analysis and helpers |
-| `notes/` | install notes |
 
 ## Build
 
