@@ -23,7 +23,7 @@ hardware yet.
 ## Build
 
 ```sh
-git clone --recursive git@github.com:amtcvx/ia-swarm.git
+git clone --recursive https://github.com/amtcvx/ia-swarm.git
 cd ia-swarm
 sudo apt-get install -y cmake build-essential pkg-config libusb-1.0-0-dev
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
