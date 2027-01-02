@@ -46,7 +46,9 @@ sudo install -m 644 config/systemd/fpv@.service /etc/systemd/system/
 sudo install -d /etc/fpv
 sudo install -m 644 config/fpv/air.conf /etc/fpv/      # drone; set --node 1..6
 sudo install -m 644 config/fpv/ground.conf /etc/fpv/   # ground
-# phase 2: install config/fpv/air-mesh2.conf / ground-mesh2.conf as air.conf / ground.conf
+# or, for phase 2 (fpv_mesh2), the same two files under the names the service reads:
+#sudo install -m 644 config/fpv/air-mesh2.conf /etc/fpv/air.conf
+#sudo install -m 644 config/fpv/ground-mesh2.conf /etc/fpv/ground.conf
 sudo systemctl daemon-reload
 sudo systemctl enable --now fpv@air                    # or fpv@ground
 ```
